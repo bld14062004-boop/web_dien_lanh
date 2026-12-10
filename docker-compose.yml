@@ -1,0 +1,22 @@
+# PostgreSQL (ứng dụng) + HBase kèm Thrift server (thí nghiệm so sánh)
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: dienlanh
+      POSTGRES_PASSWORD: dienlanh
+      POSTGRES_DB: dienlanh
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+
+  # HBase standalone có Thrift (9090). Có thể thay bằng image/cụm HBase khác nếu nhóm đã có.
+  hbase:
+    image: harisekhon/hbase:2.1
+    ports:
+      - "9090:9090"    # Thrift (happybase)
+      - "16010:16010"  # Master UI
+    volumes: ["hbdata:/hbase-data"]
+
+volumes:
+  pgdata:
+  hbdata:
